@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AS's Summarizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AS's Summarizer</h1>
+      <div class="header-actions">
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+        <button id="refreshBtn" class="icon-btn" title="Refresh">🔄</button>
+      </div>
+    </header>
+
+    <!-- Session Controls - Simplified for Real-Time Mode -->
+    <div class="session-controls">
+      <p style="font-size: 12px; color: #666; margin: 10px 0;">
+        ⚡ Real-time mode: Content is captured and processed instantly. No data is stored.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="summary">Summary</button>
+      <button class="tab" data-tab="quiz">Quiz</button>
+      <button class="tab" data-tab="polls">Polls</button>
+      <button class="tab" data-tab="history">History</button>
+    </div>
+
+    <!-- Summary Tab -->
+    <div id="summaryTab" class="tab-content active">
+      <div class="section">
+        <h2>Summary</h2>
+        <div id="summaryContent" class="content-box">
+          <p class="placeholder">Click "Generate Summary" to get a real-time summary of the current page...</p>
+        </div>
+        <button id="generateSummaryBtn" class="btn btn-primary">Generate Summary</button>
+      </div>
+    </div>
+
+    <!-- Quiz Tab -->
+    <div id="quizTab" class="tab-content">
+      <div class="section">
+        <div class="quiz-controls">
+          <label for="questionCount">Number of questions:</label>
+          <input type="number" id="questionCount" min="1" max="20" value="5">
+          <button id="generateQuizBtn" class="btn btn-primary">Generate Quiz</button>
+        </div>
+        <div id="quizContent" class="content-box">
+          <p class="placeholder">Click "Generate Quiz" to get real-time quiz questions from the current page...</p>
+        </div>
+        <div id="quizResults" class="quiz-results hidden"></div>
+      </div>
+    </div>
+
+    <!-- Polls Tab -->
+    <div id="pollsTab" class="tab-content">
+      <div class="section">
+        <h2>Create Poll</h2>
+        <div class="poll-controls" style="margin-bottom: 15px;">
+          <button id="generatePollFromSummaryBtn" class="btn btn-primary" style="width: 100%; display: none;">Generate Poll from Summary</button>
+          <p style="font-size: 12px; color: #666; margin-top: 5px; text-align: center ; display: none;">Generate a poll based on the meeting summary</p>
+        </div>
+        <div class="poll-creator">
+          <h3 style="font-size: 14px; margin-bottom: 10px;">Create Manually:</h3>
+          <input type="text" id="pollQuestion" placeholder="Enter your poll question..." class="input-field">
+          <div id="pollOptions">
+            <input type="text" class="option-input" placeholder="Option 1">
+            <input type="text" class="option-input" placeholder="Option 2">
+          </div>
+          <button id="addOptionBtn" class="btn btn-secondary">+ Add Option</button>
+          <button id="createPollBtn" class="btn btn-primary">Create Poll</button>
+        </div>
+        <div id="pollsList" class="polls-list">
+          <p class="placeholder">No polls created yet...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Tab -->
+    <div id="historyTab" class="tab-content">
+      <div class="section">
+        <h2>Session History</h2>
+        <div id="historyList" class="history-list">
+          <p class="placeholder">No previous sessions...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Settings</h2>
+          <button class="close-btn" id="closeSettingsBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label for="apiProvider">API Provider:</label>
+          <select id="apiProvider" class="input-field">
+            <!-- Options will be populated from config.json -->
+          </select>
+          <p class="help-text" id="providerHelpText">Loading providers...</p>
+          
+          <label for="apiKey">API Key:</label>
+          <input type="password" id="apiKey" placeholder="Enter your API key" class="input-field">
+          <p class="help-text" id="apiKeyHelpText">
+            Get your API key from the provider's website.<br>
+            Leave empty to use demo mode (limited functionality)
+          </p>
+          <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

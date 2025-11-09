@@ -1,0 +1,122 @@
+{
+  "api": {
+    "defaultProvider": "gemini",
+    "providers": {
+      "gemini": {
+        "name": "Google Gemini 2.0 Flash",
+        "displayName": "Google Gemini 2.0 Flash (FREE - Recommended)",
+        "isFree": true,
+        "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+        "apiKeyHeader": "X-goog-api-key",
+        "apiKeyUrl": "https://makersuite.google.com/app/apikey",
+        "model": "gemini-2.0-flash",
+        "version": "v1beta",
+        "generationConfig": {
+          "temperature": 0.7,
+          "topK": 40,
+          "topP": 0.95,
+          "maxOutputTokensSummary": 1024,
+          "maxOutputTokensQuiz": 2048
+        }
+      },
+      "openai": {
+        "name": "OpenAI GPT-4",
+        "displayName": "OpenAI GPT-4 (Paid)",
+        "isFree": false,
+        "endpoint": "https://api.openai.com/v1/chat/completions",
+        "apiKeyHeader": "Authorization",
+        "apiKeyUrl": "https://platform.openai.com/api-keys",
+        "model": "gpt-4-turbo-preview",
+        "version": "v1",
+        "authPrefix": "Bearer ",
+        "generationConfig": {
+          "temperature": 0.7,
+          "maxTokensSummary": 500,
+          "maxTokensQuiz": 2000
+        }
+      }
+    }
+  },
+  "extension": {
+    "name": "Session Summary & Quiz Generator",
+    "version": "1.0.0",
+    "description": "Generate summaries and quizzes from your learning sessions with interactive polls",
+    "defaultQuestionCount": 5,
+    "minQuestionCount": 1,
+    "maxQuestionCount": 20,
+    "contentLimit": 30000,
+    "updateInterval": 30000,
+    "defaultPollOptions": 2
+  },
+  "ui": {
+    "tabs": {
+      "summary": "Summary",
+      "quiz": "Quiz",
+      "polls": "Polls",
+      "history": "History"
+    },
+    "messages": {
+      "noContent": "No content available to summarize.",
+      "generatingSummary": "Generating summary...",
+      "generatingQuiz": "Generating quiz...",
+      "noSession": "Please start a session first",
+      "settingsSaved": "Settings saved!",
+      "sessionStarted": "Session started",
+      "sessionStopped": "Session ended",
+      "recording": "Recording...",
+      "notRecording": "Not recording",
+      "demoMode": "Summary generated (demo mode). For better summaries, configure your API key in settings.",
+      "demoQuiz": "Demo Mode: Configure your API key in settings for AI-powered quiz generation."
+    },
+    "placeholders": {
+      "summary": "Start a session to generate a summary...",
+      "quiz": "Generate a quiz to test your knowledge...",
+      "polls": "No polls created yet...",
+      "history": "No previous sessions...",
+      "apiKey": "Enter your API key",
+      "pollQuestion": "Enter your poll question...",
+      "pollOption": "Option"
+    },
+    "labels": {
+      "questionCount": "Number of questions:",
+      "apiProvider": "API Provider:",
+      "apiKey": "API Key:",
+      "startSession": "Start Session",
+      "stopSession": "Stop Session",
+      "generateSummary": "Generate Summary",
+      "generateQuiz": "Generate Quiz",
+      "createPoll": "Create Poll",
+      "addOption": "+ Add Option",
+      "saveSettings": "Save Settings"
+    }
+  },
+  "prompts": {
+    "summary": {
+      "system": "You are a helpful assistant that creates concise, informative summaries of educational content.",
+      "user": "Please provide a concise summary of the following content in approximately 500 words. Focus on the key points and main ideas:\n\n{content}"
+    },
+    "quiz": {
+      "system": "You are a helpful assistant that creates educational quiz questions based on content. Always respond with valid JSON only, no markdown formatting.",
+      "user": "Based on the following content, generate {count} multiple-choice quiz questions. For each question, provide:\n1. A clear question\n2. Four answer options (A, B, C, D)\n3. The correct answer (A, B, C, or D)\n4. A brief explanation\n\nFormat the response as JSON:\n{\n  \"questions\": [\n    {\n      \"id\": \"q1\",\n      \"question\": \"Question text\",\n      \"options\": [\"Option A\", \"Option B\", \"Option C\", \"Option D\"],\n      \"correctAnswer\": 0,\n      \"explanation\": \"Explanation text\"\n    }\n  ]\n}\n\nContent:\n{content}"
+    }
+  },
+  "storage": {
+    "keys": {
+      "sessions": "sessions",
+      "currentSession": "currentSession",
+      "apiKey": "apiKey",
+      "apiProvider": "apiProvider",
+      "polls": "polls"
+    }
+  },
+  "icons": {
+    "path": "icons/",
+    "sizes": [16, 48, 128],
+    "files": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  }
+}
+
